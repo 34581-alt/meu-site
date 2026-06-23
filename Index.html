@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedro Antônio — Portfólio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        body { background: #020617; color: #ffffff; }
+
+        @keyframes globalFadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        body { animation: globalFadeIn 0.6s ease-out forwards; }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                        transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .reveal-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero-gradient-text {
+            background: linear-gradient(to bottom right, #d0d7fb, #716afb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            transition: all 500ms;
+        }
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.12);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px -12px rgba(99, 102, 241, 0.15);
+        }
+
+        .skill-tag {
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            transition: all 300ms;
+        }
+        .skill-tag:hover {
+            background: rgba(99, 102, 241, 0.2);
+            border-color: rgba(99, 102, 241, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .section-line {
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(99, 102, 241, 0.3), transparent);
+        }
+
+        .nav-blur {
+            backdrop-filter: blur(24px);
+            background: rgba(2, 6, 23, 0.8);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glow-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            pointer-events: none;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 19px;
+            top: 40px;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, rgba(99, 102, 241, 0.4), transparent);
+        }
+
+        .contact-link {
+            transition: all 300ms;
+        }
+        .contact-link:hover {
+            color: #818cf8;
+            transform: translateX(4px);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .float-animation {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.05); }
+        }
+        .pulse-glow {
+            animation: pulse-glow 6s ease-in-out infinite;
+        }
+
+        .scroll-indicator {
+            animation: bounce 2s ease-in-out infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(8px); }
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #020617; }
+        ::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.3); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(99, 102, 241, 0.5); }
+
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+
+    <!-- Background Orbs -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="glow-orb pulse-glow" style="width: 600px; height: 600px; top: -200px; right: -200px; background: rgba(99, 102, 241, 0.08);"></div>
+        <div class="glow-orb pulse-glow" style="width: 500px; height: 500px; bottom: -150px; left: -150px; background: rgba(99, 102, 241, 0.06); animation-delay: 3s;"></div>
+        <div class="glow-orb pulse-glow" style="width: 400px; height: 400px; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(99, 102, 241, 0.04); animation-delay: 1.5s;"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 nav-blur h-16 flex items-center">
+        <div class="max-w-7xl mx-auto w-full px-4 md:px-6 flex items-center justify-between">
+            <a href="#hero" class="flex items-center gap-3 group">
+                <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-semibold text-sm">
+                    P
+                </div>
+                <span class="text-white font-light tracking-wide text-sm hidden sm:block">Pedro Antônio</span>
+            </a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#sobre" class="text-slate-400 hover:text-indigo-400 text-sm font-light tracking-wide transition-colors duration-150">Sobre</a>
+                <a href="#formacao" class="text-slate-400 hover:text-indigo-400 text-sm font-light tracking-wide transition-colors duration-150">Formação</a>
+                <a href="#competencias" class="text-slate-400 hover:text-indigo-400 text-sm font-light tracking-wide transition-colors duration-150">Competências</a>
+                <a href="#projetos" class="text-slate-400 hover:text-indigo-400 text-sm font-light tracking-wide transition-colors duration-150">Projetos</a>
+                <a href="#contato" class="text-slate-400 hover:text-indigo-400 text-sm font-light tracking-wide transition-colors duration-150">Contato</a>
+            </div>
+            <button id="mobileMenuBtn" class="md:hidden text-slate-400 hover:text-white transition-colors">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="fixed inset-0 z-40 hidden" style="backdrop-filter: blur(24px); background: rgba(2, 6, 23, 0.95);">
+        <div class="flex flex-col items-center justify-center h-full gap-8">
+            <a href="#sobre" class="text-2xl font-light text-slate-300 hover:text-indigo-400 transition-colors mobile-link">Sobre</a>
+            <a href="#formacao" class="text-2xl font-light text-slate-300 hover:text-indigo-400 transition-colors mobile-link">Formação</a>
+            <a href="#competencias" class="text-2xl font-light text-slate-300 hover:text-indigo-400 transition-colors mobile-link">Competências</a>
+            <a href="#projetos" class="text-2xl font-light text-slate-300 hover:text-indigo-400 transition-colors mobile-link">Projetos</a>
+            <a href="#contato" class="text-2xl font-light text-slate-300 hover:text-indigo-400 transition-colors mobile-link">Contato</a>
+            <button id="mobileMenuClose" class="mt-8 text-slate-500 hover:text-white transition-colors">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center pt-16">
+        <div class="max-w-7xl mx-auto px-4 md:px-6 text-center relative z-10">
+            <div class="reveal" data-delay="0">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-indigo-500/20 bg-indigo-500/5 mb-8">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500" style="box-shadow: 0 0 8px rgba(16, 185, 129, 0.8);"></span>
+                    <span class="text-xs font-medium tracking-widest uppercase text-indigo-300">Disponível para oportunidades</span>
+                </div>
+            </div>
+
+            <h1 class="reveal" data-delay="100">
+                <span class="block text-4xl sm:text-5xl md:text-7xl font-extralight tracking-tight leading-[1.1] mb-4">
+                    <span class="text-white/60">Olá, eu sou</span>
+                </span>
+                <span class="block text-5xl sm:text-6xl md:text-8xl font-extralight tracking-tight leading-[1.1] hero-gradient-text">
+                    Pedro Antônio
+                </span>
+            </h1>
+
+            <p class="reveal mt-6 text-base md:text-lg font-light text-slate-400 max-w-2xl mx-auto leading-relaxed tracking-wide" data-delay="200">
+                Estudante de Tecnologia da Informação com 16 anos, dedicado ao aprendizado contínuo e ao desenvolvimento de soluções inovadoras.
+            </p>
+
+            <div class="reveal flex flex-wrap items-center justify-center gap-4 mt-10" data-delay="300">
+                <a href="#sobre" class="inline-flex items-center gap-2 px-8 py-3 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium rounded-lg transition-all duration-150" style="box-shadow: 0 0 15px -3px rgba(99, 102, 241, 0.6);">
+                    <span>Conhecer mais</span>
+                    <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                </a>
+                <a href="#contato" class="inline-flex items-center gap-2 px-8 py-3 border border-white/10 hover:border-white/20 text-white text-sm font-medium rounded-lg transition-all duration-150 bg-white/5 hover:bg-white/10">
+                    <span>Contato</span>
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                </a>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="reveal mt-20 scroll-indicator" data-delay="500">
+                <i data-lucide="chevrons-down" class="w-5 h-5 text-slate-600 mx-auto"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="section-line max-w-3xl mx-auto"></div>
+
+    <!-- Info + Contato Grid -->
+    <section class="relative z-10 py-20 md:py-28">
+        <div class="max-w-7xl mx-auto px-4 md:px-6">
+            <div class="grid md:grid-cols-2 gap-8">
+
+                <!-- Informações Pessoais -->
+                <div class="reveal glass-card rounded-2xl p-8" data-delay="0">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center">
+                            <i data-lucide="user" class="w-5 h-5 text-indigo-400"></i>
+                        </div>
+                        <h2 class="text-xl font-light tracking-tight text-white">Informações Pessoais</h2>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="badge-check" class="w-4 h-4 text-slate-500 flex-shrink-0"></i>
+                            <div>
+                                <span class="text-xs font-medium tracking-widest uppercase text-slate-500">Nome</span>
+                                <p class="text-sm font-light text-slate-300">Pedro Antônio da Cunha Altheman</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="calendar" class="w-4 h-4 text-slate-500 flex-shrink-0"></i>
+                            <div>
+                                <span class="text-xs font-medium tracking-widest uppercase text-slate-500">Idade</span>
+                                <p class="text-sm font-light text-slate-300">16 anos</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-slate-500 flex-shrink-0"></i>
+                            <div>
+                                <span class="text-xs font-medium tracking-widest uppercase text-slate-500">Endereço</span>
+                                <p class="text-sm font-light text-slate-300">Jardim Garcia</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contatos -->
+                <div id="contato" class="reveal glass-card rounded-2xl p-8" data-delay="100">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center">
+                            <i data-lucide="address-book" class="w-5 h-5 text-indigo-400"></i>
+                        </div>
+                        <h2 class="text-xl font-light tracking-tight text-white">Contatos</h2>
+                    </div>
+                    <div class="space-y-4">
+                        <a href="tel:+5519978229682" class="contact-link flex items-center gap-3 group">
+                            <i data-lucide="phone" class="w-4 h-4 text-slate-500 flex-shrink-0 group-hover:text-indigo-400 transition-colors"></i>
+                            <div>
+                                <span class="text-xs font-medium tracking-widest uppercase text-slate-500">Telefone</span>
+                                <p class="text-sm font-light text-slate-300">(19) 97822-9682</p>
+                            </div>
+                        </a>
+                        <a href="mailto:pedroaltheman75@gmail.com" class="contact-link flex items-center gap-3 group">
+                            <i data-lucide="mail" class="w-4 h-4 text-slate-500 flex-shrink-0 group-hover:text-indigo-400 transition-colors"></i>
+                            <div>
+                                <span class="text-xs font-medium tracking-widest uppercase text-slate-500">E-mail</span>
+                                <p class="text-sm font-light text-slate-300">pedroaltheman75@gmail.com</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="section-line max-w-3xl mx-auto"></div>
+
+    <!-- Apresentação Pessoal -->
+    <section id="sobre" class="relative z-10 py-20 md:py-28">
+        <div class="max-w-7xl mx-auto px-4 md:px-6">
+            <div class="reveal max-w-4xl mx-auto" data-delay="0">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center">
+                        <i data-lucide="user-circle" class="w-5 h-5 text-indigo-400"></i>
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-light tracking-tight text-white">Apresentação Pessoal</h2>
+                </div>
+                <div class="glass-card rounded-2xl p-8 md:p-10">
+                    <p class="text-sm md:text-base font-light text-slate-400 leading-relaxed tracking-wide mb-5">
+                        Meu nome é Pedro Antônio da Cunha Altheman, tenho 16 anos e atualmente curso o 2º ano do Ensino Médio Técnico em Tecnologia da Informação no Instituto Educacional Raphael Di Santo. Sou uma pessoa dedicada, responsável e comprometida com meu desenvolvimento acadêmico e profissional.
+                    </p>
+                    <p class="text-sm md:text-base font-light text-slate-400 leading-relaxed tracking-wide mb-5">
+                        Tenho grande interesse pela área de tecnologia, especialmente por tudo que envolve inovação, aprendizado e desenvolvimento de soluções. Busco constantemente adquirir novos conhecimentos, aprimorar minhas habilidades e evoluir tanto pessoal quanto profissionalmente. Acredito que o aprendizado contínuo é essencial para alcançar bons resultados e construir uma carreira sólida.
+                    </p>
+                    <p class="text-sm md:text-base font-light text-slate-400 leading-relaxed tracking-wide">
+                        Sou uma pessoa organizada, determinada e sempre disposta a aprender com novos desafios e experiências. Meu objetivo é crescer na área de tecnologia e me tornar um profissional competente, confiável e preparado para atuar com excelência no mercado de trabalho.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="section-line max-w-3xl mx-auto"></div>
+
+    <!-- Objetivo do Portfólio -->
+    <section class="relative z-10 py-20 md:py-28">
+        <div class="max-w-7xl mx-auto px-4 md:px-6">
+            <div class="reveal max-w-4xl mx-auto" data-delay="0">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center">
+                        <i data-lucide="target" class="w-5 h-5 text-indigo-400"></i>
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-light tracking-tight text-white">Objetivo deste Portfólio</h2>
+                </div>
+                <div class="glass-card rounded-2xl p-8 md:p-10">
+                    <p class="text-sm md:text-base font-light text-slate-400 leading-relaxed tracking-wide mb-5">
+                        Este portfólio tem como principal objetivo apresentar minha trajetória acadêmica, minhas competências, habilidades e experiências desenvolvidas até o momento.
+                    </p>
+                    <p class="text-sm md:text-base font-light text-slate-400 leading-relaxed tracking-wide mb-5">
+                        Por meio deste documento, busco demonstrar meu comprometimento com os estudos, meu interesse pela área de Tecnologia da Informação e minha dedicação em evoluir continuamente. Este portfólio representa não apenas meus conhecimentos atuais, mas também minha vontade de crescer, aprender e me preparar para futuras oportunidades acadêmicas e profissionais.
+                    </p>
+                    <p class="text-sm md:text-base font-light text-slate-400 leading-relaxed tracking-wide">
+                        Meu foco é continuar adquirindo experiência, ampliando meus conhecimentos e desenvolvendo habilidades que contribuam para minha formação pessoal e profissional.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="section-line max-w-3xl mx-auto"></div>
+
+    <!-- Formação Acadêmica -->
+    <section id="formacao" class="relative z-10 py-20 md:py-28">
+        <div class="max-w-7xl mx-auto px-4 md:px-6">
+            <div class="reveal max-w-4xl mx-auto" data-delay="0">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center">
+                        <i data-lucide="graduation-cap" class="w-5 h-5 text-indigo-400"></i>
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-light tracking-tight text-white">Formação Acadêmica</h2>
+                </div>
+
+                <div class="relative pl-12">
+                    <div class="absolute left-0 top-0 w-10 h-10 rounded-full bg-indigo-600/20 border-2 border-indigo-500/40 flex items-center justify-center">
+                        <i data-lucide="book-open" class="w-4 h-4 text-indigo-400"></i>
+                    </div>
+                    <div class="timeline-line"></div>
+                    <div class="glass-card rounded-2xl p-8">
+                        <div class="flex flex-wrap items-start justify-between gap-4 mb-3">
+                            <h3 class="text-lg font-light text-white">Ensino Médio Técnico em TI</h3>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-medium text-emerald-400">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                Cursando
+                            </span>
+                        </div>
+                        <p class="text-sm font-light text-slate-400 tracking-wide">2º ano — Ensino Médio Técnico em Tecnologia da Informação</p>
+                        <p class="text-sm font-light text-indigo-400/70 mt-2 tracking-wide">Instituto Educacional Raphael Di Santo</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="section-line max-w-3xl mx-auto"></div>
+
+    <!-- Competências Técnicas -->
+    <section id="competencias" class="relative z-10 py-20 md:py-28">
+        <div class="max-w-7xl mx-auto px-4 md:px-6">
+            <div class="reveal max-w-4xl mx-auto" data-delay="0">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center">
+                        <i data-lucide="cpu" class="w-5 h-5 text-indigo-400"></i>
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-light tracking-tight text-white">Competências Técnicas</h2>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="reveal glass-card rounded-xl p-5 flex items-center gap-4" data-delay="0">
+                        <div class="w-10 h-10 rounded-lg bg-indigo-500/10 flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="code-2" class="w-5 h-5 text-indigo-400"></i>
+                        </div>
+                        <span class="text-sm font-light text-slate-300">Programação</span>
+                    </div>
+                    <div class="reveal glass-card rounded-xl p-5 flex items-center gap-4" data-delay="100">
+                        <div class="w-10 h-10 rounded-lg bg-indigo-500/10 flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="headset" class="w-5 h-5 text-indigo-400"></i>
+                        </div>
+                        <span class="text-sm font-light text-slate-300">Atendimento e suporte</span>
+                    </div>
+                    <div class="reveal glass-card rounded-xl p-5 flex items-center gap-4" data-delay="200">
+                        <div class="w-10 h-10 rounded-lg bg-indigo-500/10 flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="smartphone" class="w-5 h-5 text-indigo-400"></i>
+                        </div>
+                        <span class="text-sm font-light text-slate-300">Configuração de aplicativos</span>
+                    </div>
+                    <div class="reveal glass-card rounded-xl p-5 flex items-center gap-4" data-delay="300">
+                        <div class="w-10 h-10 rounded-lg bg-indigo-500/10 flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="hard-drive" class="w-5 h-5 text-indigo-400"></i>
+                        </div>
+                        <span class="text-sm font-light text-slate-300">Instalação e manutenção</span>
+                    </div>
+                    <div class="reveal glass-card rounded-xl p-5 flex items-center gap-4" data-delay="400">
+                        <div class="w-10 h-10 rounded-lg bg-indigo-500/10 flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="monitor" class="w-5 h-5 text-indigo-400"></i>
+                        </div>
+                        <span class="text-sm font-light text-slate-300">Sistemas de tecnologia</span>
+                    </div>
+                    <div class="reveal glass-card rounded-xl p-5 flex items-center gap-4" data-delay="500">
+                        <div class="w-10 h-10 rounded-lg bg-indigo-500/10 flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="pen-line" class="w-5 h-5 text-indigo-400"></i>
+                        </div>
+                        <span class="text-sm font-light text-slate-300">Redação</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="section-line max-w-3xl mx-auto"></div>
+
+    <!-- Habilidades Pessoais -->
+    <section class="relative z-10 py-20 md:py-28">
+        <div class="max-w-7xl mx-auto px-4 md:px-6">
+            <div class="reveal max-w-4xl mx-auto" data-delay="0">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center">
+                        <i data-lucide="heart-handshake" class="w-5 h-5 text-indigo-400"></i>
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-light tracking-tight text-white">Habilidades Pessoais</h2>
+                </div>
+
+                <div class="glass-card rounded-2xl p-8 md:p-10">
+                    <p class="text-sm md:text-base font-light text-slate-400 leading-relaxed tracking-wide mb-8">
+                        Além das competências técnicas adquiridas, também possuo habilidades pessoais importantes para o ambiente acadêmico e profissional. Tenho facilidade em manter organização nas minhas tarefas, responsabilidades e projetos, o que me permite trabalhar com mais eficiência e foco. Também possuo boa adaptação ao trabalho em equipe, sabendo colaborar com outras pessoas, compartilhar ideias e contribuir de forma positiva em atividades coletivas.
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-light text-indigo-300 cursor-default">
+                            <span class="flex items-center gap-2"><i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> Organização</span>
+                        </span>
+                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-light text-indigo-300 cursor-default">
+                            <span class="flex items-center gap-2"><i data-lucide="check-circle" class="w-3.5 h-3.5"></i> Comprometimento</span>
+                        </span>
+                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-light text-indigo-300 cursor-default">
+                            <span class="flex items-center gap-2"><i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Disciplina</span>
+                        </span>
+                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-light text-indigo-300 cursor-default">
+                            <span class="flex items-center gap-2"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Comunicação</span>
+                        </span>
+                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-light text-indigo-300 cursor-default">
+                            <span class="flex items-center gap-2"><i data-lucide="users" class="w-3.5 h-3.5"></i> Cooperação</span>
+                        </span>
+                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-light text-indigo-300 cursor-default">
+                            <span class="flex items-center gap-2"><i data-lucide="target" class="w-3.5 h-3.5"></i> Determinação</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="section-line max-w-3xl mx-auto"></div>
+
+    <!-- Projetos -->
+    <section id="projetos" class="relative z-10 py-20 md:py-28">
+        <div class="max-w-7xl mx-auto px-4 md:px-6">
+            <div class="reveal max-w-4xl mx-auto" data-delay="0">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center">
+                        <i data-lucide="folder-open" class="w-5 h-5 text-indigo-400"></i>
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-light tracking-tight text-white">Projetos</h2>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Project 1 -->
+                    <div class="reveal glass-card rounded-2xl overflow-hidden" data-delay="0">
+                        <div class="h-40 relative overflow-hidden">
+                            <img src="https://picsum.photos/seed/websites-dev/600/300.jpg" alt="Sites" class="w-full h-full object-cover opacity-60">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#020617] via-transparent to-transparent"></div>
+                            <div class="absolute bottom-3 left-4">
+                                <span class="px-2.5 py-1 rounded-md bg-indigo-500/20 border border-indigo-500/30 text-xs font-medium text-indigo-300">Desenvolvimento Web</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-base font-light text-white mb-2">Criação de Sites</h3>
+                            <p class="text-sm font-light text-slate-400 leading-relaxed tracking-wide">
+                                Desenvolvimento de diversos sites com diferentes níveis de complexidade, desde páginas estáticas simples até estruturas mais elaboradas, desenvolvendo habilidades em organização visual, estruturação de conteúdo e experiência do usuário.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="reveal glass-card rounded-2xl overflow-hidden" data-delay="100">
+                        <div class="h-40 relative overflow-hidden">
+                            <img src="https://picsum.photos/seed/design-canva/600/300.jpg" alt="Apresentações" class="w-full h-full object-cover opacity-60">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#020617] via-transparent to-transparent"></div>
+                            <div class="absolute bottom-3 left-4">
+                                <span class="px-2.5 py-1 rounded-md bg-indigo-500/20 border border-indigo-500/30 text-xs font-medium text-indigo-300">Design</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-base font-light text-white mb-2">Apresentações e Trabalhos Acadêmicos</h3>
+                            <p class="text-sm font-light text-slate-400 leading-relaxed tracking-wide">
+                                Criação de apresentações e trabalhos acadêmicos utilizando ferramentas digitais como o Canva, contribuindo para o desenvolvimento da criatividade, organização e capacidade de comunicação visual.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal glass-card rounded-2xl p-6 mt-6" data-delay="200">
+                    <p class="text-sm font-light text-slate-400 leading-relaxed tracking-wide flex items-start gap-3">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-indigo-400 flex-shrink-0 mt-0.5"></i>
+                        Essas experiências fortaleceram meus conhecimentos em tecnologia e me proporcionaram aprendizados valiosos para minha formação, abrangendo desde lógica de programação até design e comunicação visual.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="section-line max-w-3xl mx-auto"></div>
+
+    <!-- Idiomas + Certificações -->
+    <section class="relative z-10 py-20 md:py-28">
+        <div class="max-w-7xl mx-auto px-4 md:px-6">
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Idiomas -->
+                <div class="reveal" data-delay="0">
+                    <div class="flex items-center gap-3 mb-8">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center">
+                            <i data-lucide="languages" class="w-5 h-5 text-indigo-400"></i>
+                        </div>
+                        <h2 class="text-2xl font-light tracking-tight text-white">Idiomas</h2>
+                    </div>
+                    <div class="glass-card rounded-2xl p-8">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-sm font-light text-white">Inglês</span>
+                            <span class="text-xs font-medium text-indigo-400 tracking-wide">Básico</span>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-white/5 overflow-hidden">
+                            <div class="h-full rounded-full bg-gradient-to-r from-indigo-600 to-indigo-400" style="width: 25%;"></div>
+                        </div>
+                        <p class="text-xs font-light text-slate-500 mt-3 tracking-wide">Nível inicial de compreensão e comunicação</p>
+                    </div>
+                </div>
+
+                <!-- Certificações -->
+                <div class="reveal" data-delay="100">
+                    <div class="flex items-center gap-3 mb-8">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center">
+                            <i data-lucide="award" class="w-5 h-5 text-indigo-400"></i>
+                        </div>
+                        <h2 class="text-2xl font-light tracking-tight text-white">Certificações</h2>
+                    </div>
+                    <div class="glass-card rounded-2xl p-8">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="book-marked" class="w-5 h-5 text-indigo-400"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-light text-white mb-1">Curso de Inglês</h3>
+                                <p class="text-xs font-light text-slate-500 tracking-wide mb-3">Fisk — 8 meses de curso</p>
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-medium text-emerald-400">
+                                    <i data-lucide="check" class="w-3 h-3"></i>
+                                    Concluído
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="section-line max-w-3xl mx-auto"></div>
+
+    <!-- Objetivos Futuros -->
+    <section class="relative z-10 py-20 md:py-28">
+        <div class="max-w-7xl mx-auto px-4 md:px-6">
+            <div class="reveal max-w-4xl mx-auto" data-delay="0">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center">
+                        <i data-lucide="rocket" class="w-5 h-5 text-indigo-400"></i>
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-light tracking-tight text-white">Objetivos Futuros</h2>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="reveal glass-card rounded-xl p-6 flex items-start gap-4" data-delay="0">
+                        <div class="w-8 h-8 rounded-lg bg-indigo-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <span class="text-sm font-medium text-indigo-400">01</span>
+                        </div>
+                        <p class="text-sm font-light text-slate-400 leading-relaxed tracking-wide">
+                            Concluir a formação no ensino médio técnico com dedicação, aprofundando conhecimentos em Tecnologia da Informação.
+                        </p>
+                    </div>
+                    <div class="reveal glass-card rounded-xl p-6 flex items-start gap-4" data-delay="100">
+                        <div class="w-8 h-8 rounded-lg bg-indigo-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <span class="text-sm font-medium text-indigo-400">02</span>
+                        </div>
+                        <p class="text-sm font-light text-slate-400 leading-relaxed tracking-wide">
+                            Ingressar em uma faculdade para aprofundar ainda mais os estudos na área de tecnologia e ampliar horizontes profissionais.
+                        </p>
+                    </div>
+                    <div class="reveal glass-card rounded-xl p-6 flex items-start gap-4" data-delay="200">
+                        <div class="w-8 h-8 rounded-lg bg-indigo-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <span class="text-sm font-medium text-indigo-400">03</span>
+                        </div>
+                        <p class="text-sm font-light text-slate-400 leading-relaxed tracking-wide">
+                            Construir uma carreira sólida, conquistando oportunidades profissionais que permitam crescer continuamente na área de tecnologia.
+                        </p>
+                    </div>
+                    <div class="reveal glass-card rounded-xl p-6 flex items-start gap-4" data-delay="300">
+                        <div class="w-8 h-8 rounded-lg bg-indigo-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <span class="text-sm font-medium text-indigo-400">04</span>
+                        </div>
+                        <p class="text-sm font-light text-slate-400 leading-relaxed tracking-wide">
+                            Alcançar um emprego estável em uma área com a qual me identifique, onde eu possa aplicar meus conhecimentos, adquirir experiência e atuar com responsabilidade, dedicação e satisfação.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 md:px-6 py-12">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-semibold text-sm">
+                        P
+                    </div>
+                    <span class="text-sm font-light text-slate-500 tracking-wide">Pedro Antônio da Cunha Altheman</span>
+                </div>
+                <div class="flex items-center gap-6">
+                    <a href="mailto:pedroaltheman75@gmail.com" class="text-slate-500 hover:text-indigo-400 transition-colors duration-150">
+                        <i data-lucide="mail" class="w-4 h-4"></i>
+                    </a>
+                    <a href="tel:+5519978229682" class="text-slate-500 hover:text-indigo-400 transition-colors duration-150">
+                        <i data-lucide="phone" class="w-4 h-4"></i>
+                    </a>
+                </div>
+                <p class="text-xs font-light text-slate-600 tracking-wide">
+                    © 2025 — Todos os direitos reservados
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button id="backToTop" class="fixed bottom-6 right-6 z-50 w-10 h-10 rounded-xl bg-indigo-600/80 hover:bg-indigo-500 text-white flex items-center justify-center transition-all duration-300 opacity-0 translate-y-4 pointer-events-none" style="backdrop-filter: blur(12px);">
+        <i data-lucide="arrow-up" class="w-4 h-4"></i>
+    </button>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Intersection Observer for reveal animations
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const delay = parseInt(entry.target.getAttribute('data-delay') || '0');
+                    setTimeout(() => {
+                        entry.target.classList.add('reveal-visible');
+                    }, delay);
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuClose = document.getElementById('mobileMenuClose');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        });
+
+        function closeMobileMenu() {
+            mobileMenu.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        mobileMenuClose.addEventListener('click', closeMobileMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', closeMobileMenu));
+
+        // Back to Top
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTop.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+                backToTop.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+            } else {
+                backToTop.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+                backToTop.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+            }
+        });
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Active nav link on scroll
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('nav a[href^="#"]');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('text-indigo-400');
+                link.classList.add('text-slate-400');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('text-indigo-400');
+                    link.classList.remove('text-slate-400');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
